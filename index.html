@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics-I Tutorial Solutions | BCA Sem-I 2025-26</title>
+
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global',
+                scale: 1,
+                minScale: 0.5,
+                mtextInheritFont: true
+            },
+            options: {
+                enableMenu: true,
+                menuOptions: {
+                    settings: {
+                        zoom: 'Click'
+                    }
+                }
+            },
+            startup: {
+                pageReady() {
+                    return MathJax.startup.defaultPageReady().then(() => {
+                        // Make equations responsive after rendering
+                        document.querySelectorAll('.MathJax').forEach(el => {
+                            el.style.maxWidth = '100%';
+                            el.style.overflowX = 'auto';
+                            el.style.overflowY = 'hidden';
+                        });
+                    });
+                }
+            }
+        };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #141414;
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --border-color: #ffffff;
+            --accent-pink: #ff006e;
+            --accent-cyan: #00fff2;
+            --accent-yellow: #ffbe0b;
+            --accent-purple: #8338ec;
+            --shadow-hard: 4px 4px 0px #ffffff;
+            --shadow-hover: 6px 6px 0px #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Mobile optimization for body padding */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #141414;
+            border: 3px solid #ffffff;
+            box-shadow: 4px 4px 0px #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-width: 2px;
+                box-shadow: 3px 3px 0px #ffffff;
+            }
+        }
+
+        header {
+            background: #ff006e;
+            padding: 40px;
+            border-bottom: 3px solid #ffffff;
+            text-align: center;
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 10px;
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #fff;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+                text-shadow: 1px 1px 0px #fff;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #000;
+            color: #fff;
+            display: inline-block;
+            padding: 5px 15px;
+            transform: rotate(-1deg);
+        }
+
+        @media (max-width: 768px) {
+            .subtitle {
+                font-size: 1rem;
+                margin-top: 10px;
+            }
+        }
+
+        nav {
+            padding: 20px;
+            background: #0a0a0a;
+            border-bottom: 3px solid #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto; /* Allow horizontal scroll on small screens */
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px;
+                border-bottom: 2px solid #ffffff;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-wrap: nowrap; /* Prevent wrapping on mobile */
+                justify-content: flex-start;
+                padding-bottom: 5px; /* Space for scrollbar if visible */
+            }
+        }
+
+        .nav-links a {
+            color: #000;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: #00fff2;
+            border: 2px solid #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            box-shadow: 2px 2px 0px #ffffff;
+            flex-shrink: 0; /* Prevent shrinking in flex row */
+        }
+
+        @media (max-width: 768px) {
+            .nav-links a {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+                box-shadow: 1px 1px 0px #ffffff;
+            }
+        }
+
+        .nav-links a:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px #ffffff;
+            background: #ffbe0b;
+        }
+
+        main {
+            padding: 40px;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 15px;
+            }
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                margin-bottom: 40px;
+            }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #ffbe0b;
+            border-bottom: 4px solid #ffbe0b;
+            display: inline-block;
+            margin-bottom: 40px;
+            padding-right: 20px;
+            text-transform: uppercase;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+                border-bottom-width: 3px;
+            }
+        }
+
+        .problem {
+            margin-bottom: 50px;
+            background: #0a0a0a;
+            border: 2px solid #ffffff;
+            box-shadow: 4px 4px 0px #ffffff;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .problem {
+                margin-bottom: 30px;
+                box-shadow: 3px 3px 0px #ffffff;
+            }
+        }
+
+        .problem:hover {
+            box-shadow: 6px 6px 0px #ffffff;
+            transform: translate(-1px, -1px);
+        }
+
+        .problem-number {
+            background: #ffffff;
+            color: #000;
+            padding: 10px 20px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            display: inline-block;
+            border-bottom: 2px solid #ffffff;
+            border-right: 2px solid #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .problem-number {
+                font-size: 1rem;
+                padding: 8px 15px;
+            }
+        }
+
+        .problem-statement {
+            padding: 25px;
+            font-size: 1.1rem;
+            border-bottom: 2px solid #ffffff;
+            background: #111;
+            color: #f0f0f0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (max-width: 768px) {
+            .problem-statement {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .problem-statement {
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+        }
+
+        .solution {
+            padding: 25px;
+            background: #141414;
+            overflow-x: auto;
+            overflow-y: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (max-width: 768px) {
+            .solution {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .solution {
+                padding: 12px;
+            }
+        }
+
+        .solution-label {
+            color: #ff006e;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .solution-label::before {
+            content: '>';
+            color: #00fff2;
+        }
+
+        .step {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 4px solid #8338ec;
+            overflow-x: auto;
+            overflow-y: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (max-width: 480px) {
+            .step {
+                padding-left: 12px;
+                border-left-width: 3px;
+            }
+        }
+
+        .boxed-answer {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 25px;
+            background: rgba(0, 255, 242, 0.1);
+            border: 2px solid #00fff2;
+            color: #00fff2;
+            font-weight: bold;
+            box-shadow: 4px 4px 0px #00fff2;
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (max-width: 768px) {
+            .boxed-answer {
+                padding: 10px 15px;
+                width: 100%;
+                text-align: center;
+                box-shadow: 3px 3px 0px #00fff2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .boxed-answer {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+                box-shadow: 2px 2px 0px #00fff2;
+            }
+        }
+
+        .mjx-math {
+            color: #f0f0f0 !important;
+        }
+
+        /* MathJax responsive styles */
+        mjx-container {
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            display: block !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        mjx-container[display="true"] {
+            margin: 1em 0 !important;
+        }
+
+        .MathJax, .MathJax_Display {
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        /* Ensure paragraphs with math don't overflow */
+        p {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            max-width: 100%;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 10px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        @media (max-width: 480px) {
+            ul, ol {
+                margin-left: 15px;
+            }
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: #0a0a0a;
+            padding: 40px;
+            text-align: center;
+            border-top: 3px solid #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                padding: 20px;
+            }
+        }
+
+        footer p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #ff006e;
+            border: 2px solid #fff;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #fff;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 1000;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scroll-top:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #fff;
+            background: #ffbe0b;
+        }
+
+        /* Extra small screens (320px and below) */
+        @media (max-width: 320px) {
+            body {
+                padding: 5px;
+            }
+
+            h1 {
+                font-size: 1.2rem;
+            }
+
+            .subtitle {
+                font-size: 0.85rem;
+                padding: 4px 10px;
+            }
+
+            .nav-links a {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+
+            main {
+                padding: 10px;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+            }
+
+            .problem-number {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+        }
+
+        /* Custom scrollbar for better UX on scrollable math content */
+        .problem-statement::-webkit-scrollbar,
+        .solution::-webkit-scrollbar,
+        .step::-webkit-scrollbar,
+        .boxed-answer::-webkit-scrollbar,
+        mjx-container::-webkit-scrollbar {
+            height: 8px;
+            background: #1a1a1a;
+        }
+
+        .problem-statement::-webkit-scrollbar-thumb,
+        .solution::-webkit-scrollbar-thumb,
+        .step::-webkit-scrollbar-thumb,
+        .boxed-answer::-webkit-scrollbar-thumb,
+        mjx-container::-webkit-scrollbar-thumb {
+            background: #00fff2;
+            border-radius: 4px;
+        }
+
+        .problem-statement::-webkit-scrollbar-thumb:hover,
+        .solution::-webkit-scrollbar-thumb:hover,
+        .step::-webkit-scrollbar-thumb:hover,
+        .boxed-answer::-webkit-scrollbar-thumb:hover,
+        mjx-container::-webkit-scrollbar-thumb:hover {
+            background: #ff006e;
+        }
+
+        /* Smooth scrolling hint for overflow content */
+        @media (hover: none) and (pointer: coarse) {
+            /* Touch devices only */
+            .problem-statement::after,
+            .solution::after {
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                width: 20px;
+                background: linear-gradient(to left, rgba(20, 20, 20, 0.8), transparent);
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+
+            .problem-statement:hover::after,
+            .solution:hover::after {
+                opacity: 1;
+            }
+        }
+    </style>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 Solutions to Mathematics-I Tutorial Sheet</h1>
+            <p class="subtitle">BCA Semester-I, 2025–26</p>
+        </header>
+
+        <nav>
+            <div class="nav-links">
+                <a href="#differentiation">Differentiation</a>
+                <a href="#partial-diff">Partial Differentiation</a>
+                <a href="#definite-integrals">Definite Integrals</a>
+                <a href="#area-curves">Area Under Curves</a>
+                <a href="#multiple-integrals">Multiple Integrals</a>
+                <a href="#differential-equations">Differential Equations</a>
+                <a href="#matrices">Matrices</a>
+            </div>
+        </nav>
+
+        <main>
+            <!-- DIFFERENTIATION SECTION -->
+            <section id="differentiation" class="section">
+                <h2 class="section-title">Differentiation (Derivatives of Functions)</h2>
+
+                <!-- Problem 1 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 1</div>
+                    <div class="problem-statement">
+                        If \(y = x + \frac{1}{\sqrt{x}}\), show that \(2x\frac{dy}{dx} + y = 2\sqrt{x}\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>First, we find \(\frac{dy}{dx}\). Using basic differentiation rules:</p>
+                            <ul>
+                                <li>The derivative of \(x = x^{1/2}\) is \(\frac{1}{2\sqrt{x}}\).</li>
+                                <li>The derivative of \(\frac{1}{\sqrt{x}} = x^{-1/2}\) is \(-\frac{1}{2}x^{-3/2} =
+                                    -\frac{1}{2x^{3/2}}\).</li>
+                            </ul>
+                            <p>Thus,</p>
+                            <p>\[\frac{dy}{dx} = \frac{1}{2\sqrt{x}} - \frac{1}{2x^{3/2}}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Now compute \(2x\frac{dy}{dx} + y\):</p>
+                            <p>\[2x\frac{dy}{dx} + y = 2x\left(\frac{1}{2\sqrt{x}} - \frac{1}{2x^{3/2}}\right) +
+                                \left(\sqrt{x} + \frac{1}{\sqrt{x}}\right)\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Simplify term by term:</p>
+                            <ul>
+                                <li>\(2x \cdot \frac{1}{2\sqrt{x}} = \frac{2x}{2\sqrt{x}} = \sqrt{x}\)</li>
+                                <li>\(2x \cdot \left(-\frac{1}{2x^{3/2}}\right) = -\frac{2x}{2x^{3/2}} =
+                                    -\frac{1}{\sqrt{x}}\)</li>
+                            </ul>
+                            <p>So,</p>
+                            <p>\[2x\frac{dy}{dx} + y = \sqrt{x} - \frac{1}{\sqrt{x}} + \sqrt{x} + \frac{1}{\sqrt{x}} =
+                                2\sqrt{x}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Hence proved: \(2x\frac{dy}{dx} + y = 2\sqrt{x}\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 2</div>
+                    <div class="problem-statement">
+                        If \(y = \sin x + \cos x\), find \(\frac{dy}{dx}\) at \(x = \frac{\pi}{3}\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Differentiate term by term:</p>
+                            <ul>
+                                <li>\(\frac{d}{dx}(\sin x) = \cos x\)</li>
+                                <li>\(\frac{d}{dx}(\cos x) = -\sin x\)</li>
+                            </ul>
+                            <p>\[\frac{dy}{dx} = \cos x - \sin x\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Now evaluate this at \(x = \frac{\pi}{3}\):</p>
+                            <p>\[\frac{dy}{dx}\bigg|_{x=\pi/3} = \cos\frac{\pi}{3} - \sin\frac{\pi}{3} = \frac{1}{2} -
+                                \frac{\sqrt{3}}{2}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(\frac{dy}{dx}\bigg|_{x=\pi/3} = \frac{1 - \sqrt{3}}{2}\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 3</div>
+                    <div class="problem-statement">
+                        Find \(\frac{dy}{dx}\) at \(x = 1\) if \(y = 6x^5 + 8x^4 - 2x^2 + 5x - 9\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Differentiate term by term using \(\frac{d}{dx}(x^n) = nx^{n-1}\):</p>
+                            <ul>
+                                <li>\(\frac{d}{dx}(6x^5) = 30x^4\)</li>
+                                <li>\(\frac{d}{dx}(8x^4) = 32x^3\)</li>
+                                <li>\(\frac{d}{dx}(-2x^2) = -4x\)</li>
+                                <li>\(\frac{d}{dx}(5x) = 5\)</li>
+                                <li>\(\frac{d}{dx}(-9) = 0\)</li>
+                            </ul>
+                            <p>\[\frac{dy}{dx} = 30x^4 + 32x^3 - 4x + 5\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Now substitute \(x = 1\):</p>
+                            <p>\[\frac{dy}{dx}\bigg|_{x=1} = 30(1)^4 + 32(1)^3 - 4(1) + 5 = 30 + 32 - 4 + 5 = 63\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(\frac{dy}{dx}\bigg|_{x=1} = 63\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 4 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 4</div>
+                    <div class="problem-statement">
+                        If \(y = x^2 + \frac{4}{x^2} - \frac{3}{2}\tan x + 6e\), find \(\frac{dy}{dx}\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Differentiate each term:</p>
+                            <ul>
+                                <li>\(\frac{d}{dx}(x^2) = 2x\)</li>
+                                <li>\(\frac{d}{dx}\left(\frac{4}{x^2}\right) = \frac{d}{dx}(4x^{-2}) = -8x^{-3} =
+                                    -\frac{8}{x^3}\)</li>
+                                <li>\(\frac{d}{dx}\left(-\frac{3}{2}\tan x\right) = -\frac{3}{2}\sec^2 x\), since
+                                    \(\frac{d}{dx}(\tan x) = \sec^2 x\)</li>
+                                <li>\((6e)\) is a constant (where \(e \approx 2.718\)), so its derivative is 0</li>
+                            </ul>
+                        </div>
+                        <div class="boxed-answer">
+                            \(\frac{dy}{dx} = 2x - \frac{8}{x^3} - \frac{3}{2}\sec^2 x\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 5 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 5</div>
+                    <div class="problem-statement">
+                        Differentiate the following functions with respect to \(x\):
+                        <ol style="list-style-type: lower-roman;">
+                            <li>\(x^{-3}\)</li>
+                            <li>\(e^x \sin 2x\)</li>
+                            <li>\(x^2 + \frac{4}{x^2} - \frac{3}{2}\tan x + 6e\)</li>
+                            <li>\(\sin(\sqrt{x})\)</li>
+                            <li>\(\sqrt{\sin x}\)</li>
+                            <li>\(\left(\sqrt{x} + \frac{1}{\sqrt{x}}\right)^2\)</li>
+                            <li>\(\sin(\sqrt{\sin x} + \cos x)\)</li>
+                            <li>\(\sqrt{x^3}\)</li>
+                            <li>\(\frac{1}{\sqrt{x^3}}\)</li>
+                            <li>\(3x^2 + 2x + 5\sqrt{x}\)</li>
+                            <li>\(\sin(x^2)\)</li>
+                            <li>\(\sin 2x\)</li>
+                            <li>\(\cos(x^2 + 1)\)</li>
+                            <li>\(e^{\frac{x}{1+\sin x}}\)</li>
+                            <li>\(\frac{1 + \tan x}{1 - \tan x}\)</li>
+                        </ol>
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solutions:</div>
+
+                        <div class="step">
+                            <p><strong>(i)</strong> \(y = x^{-3}\)</p>
+                            <p>Using the power rule: \[\frac{dy}{dx} = -3x^{-4} = -\frac{3}{x^4}\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(ii)</strong> \(y = e^x \sin 2x\)</p>
+                            <p>Use the Product Rule \(\frac{d}{dx}(u \cdot v) = u'v + uv'\):</p>
+                            <p>Let \(u = e^x\) and \(v = \sin 2x\)</p>
+                            <ul>
+                                <li>\(u' = e^x\)</li>
+                                <li>\(v' = 2\cos 2x\) (by chain rule)</li>
+                            </ul>
+                            <p>\[\frac{dy}{dx} = e^x \cdot \sin 2x + e^x \cdot 2\cos 2x = e^x[\sin 2x + 2\cos 2x]\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(iii)</strong> \(y = x^2 + \frac{4}{x^2} - \frac{3}{2}\tan x + 6e\)</p>
+                            <p>This was solved in Problem 4:</p>
+                            <p>\[\frac{dy}{dx} = 2x - \frac{8}{x^3} - \frac{3}{2}\sec^2 x\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(iv)</strong> \(y = \sin(\sqrt{x})\)</p>
+                            <p>Use chain rule. Let \(u = \sqrt{x} = x^{1/2}\), so \(y = \sin u\)</p>
+                            <ul>
+                                <li>\(\frac{du}{dx} = \frac{1}{2\sqrt{x}}\)</li>
+                                <li>\(\frac{dy}{du} = \cos u\)</li>
+                            </ul>
+                            <p>\[\frac{dy}{dx} = \cos(\sqrt{x}) \cdot \frac{1}{2\sqrt{x}} =
+                                \frac{\cos(\sqrt{x})}{2\sqrt{x}}\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(v)</strong> \(y = \sqrt{\sin x} = (\sin x)^{1/2}\)</p>
+                            <p>Let \(u = \sin x\), so \(y = u^{1/2}\)</p>
+                            <ul>
+                                <li>\(\frac{du}{dx} = \cos x\)</li>
+                                <li>\(\frac{dy}{du} = \frac{1}{2\sqrt{u}} = \frac{1}{2\sqrt{\sin x}}\)</li>
+                            </ul>
+                            <p>\[\frac{dy}{dx} = \frac{1}{2\sqrt{\sin x}} \cdot \cos x = \frac{\cos x}{2\sqrt{\sin x}}\]
+                            </p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(vi)</strong> \(y = \left(\sqrt{x} + \frac{1}{\sqrt{x}}\right)^2\)</p>
+                            <p>Simplify first: \(\sqrt{x} + \frac{1}{\sqrt{x}} = \frac{x+1}{\sqrt{x}}\)</p>
+                            <p>So \(y = \frac{(x+1)^2}{x}\)</p>
+                            <p>Using quotient rule where \(u = (x+1)^2\) and \(v = x\):</p>
+                            <ul>
+                                <li>\(u' = 2(x+1)\)</li>
+                                <li>\(v' = 1\)</li>
+                            </ul>
+                            <p>\[\frac{dy}{dx} = \frac{2(x+1) \cdot x - (x+1)^2 \cdot 1}{x^2} = \frac{2x^2 + 2x - x^2 -
+                                2x - 1}{x^2} = \frac{x^2 - 1}{x^2}\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(vii)</strong> \(y = \sin(\sqrt{\sin x} + \cos x)\)</p>
+                            <p>Let \(u = \sqrt{\sin x} + \cos x\), then \(y = \sin(u)\)</p>
+                            <p>\[\frac{du}{dx} = \frac{\cos x}{2\sqrt{\sin x}} - \sin x\]</p>
+                            <p>\[\frac{dy}{du} = \cos u = \cos(\sqrt{\sin x} + \cos x)\]</p>
+                            <p>\[\frac{dy}{dx} = \cos(\sqrt{\sin x} + \cos x) \cdot \left(\frac{\cos x}{2\sqrt{\sin x}}
+                                - \sin x\right)\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(viii)</strong> \(y = \sqrt{x^3} = x^{3/2}\)</p>
+                            <p>\[\frac{dy}{dx} = \frac{3}{2}x^{1/2} = \frac{3}{2}\sqrt{x}\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(ix)</strong> \(y = \frac{1}{\sqrt{x^3}} = x^{-3/2}\)</p>
+                            <p>\[\frac{dy}{dx} = -\frac{3}{2}x^{-5/2} = -\frac{3}{2x^{5/2}} = -\frac{3}{2\sqrt{x^5}}\]
+                            </p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(x)</strong> \(y = 3x^2 + 2x + 5\sqrt{x}\)</p>
+                            <p>\[\frac{dy}{dx} = 6x + 2 + \frac{5}{2\sqrt{x}}\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(xi)</strong> \(y = \sin(x^2)\)</p>
+                            <p>Let \(u = x^2\), then \(y = \sin u\)</p>
+                            <p>\[\frac{dy}{dx} = \cos(x^2) \cdot 2x = 2x\cos(x^2)\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(xii)</strong> \(y = \sin 2x\)</p>
+                            <p>\[\frac{dy}{dx} = 2\cos 2x\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(xiii)</strong> \(y = \cos(x^2 + 1)\)</p>
+                            <p>\[\frac{dy}{dx} = -\sin(x^2 + 1) \cdot 2x = -2x\sin(x^2 + 1)\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(xiv)</strong> \(y = e^{\frac{x}{1+\sin x}}\)</p>
+                            <p>Let \(u = \frac{x}{1+\sin x}\), then \(y = e^u\)</p>
+                            <p>Using quotient rule for \(u\):</p>
+                            <p>\[u' = \frac{(1+\sin x) \cdot 1 - x \cdot \cos x}{(1+\sin x)^2} = \frac{1 + \sin x -
+                                x\cos x}{(1+\sin x)^2}\]</p>
+                            <p>\[\frac{dy}{dx} = e^{\frac{x}{1+\sin x}} \cdot \frac{1 + \sin x - x\cos x}{(1+\sin
+                                x)^2}\]</p>
+                        </div>
+
+                        <div class="step">
+                            <p><strong>(xv)</strong> \(y = \frac{1 + \tan x}{1 - \tan x}\)</p>
+                            <p>Using quotient rule where \(p = 1 - \tan x\) and \(q = 1 + \tan x\):</p>
+                            <ul>
+                                <li>\(p' = -\sec^2 x\)</li>
+                                <li>\(q' = \sec^2 x\)</li>
+                            </ul>
+                            <p>\[\frac{dy}{dx} = \frac{(-\sec^2 x)(1+\tan x) - (1-\tan x)(\sec^2 x)}{(1+\tan x)^2}\]</p>
+                            <p>Simplifying the numerator:</p>
+                            <p>\[= \frac{-\sec^2 x - \sec^2 x\tan x - \sec^2 x + \sec^2 x\tan x}{(1+\tan x)^2} =
+                                \frac{-2\sec^2 x}{(1+\tan x)^2}\]</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PARTIAL DIFFERENTIATION SECTION -->
+            <section id="partial-diff" class="section">
+                <h2 class="section-title">Partial Differentiation and Total Derivatives</h2>
+
+                <!-- Problem 6 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 6</div>
+                    <div class="problem-statement">
+                        Find \(\frac{\partial u}{\partial x}\), \(\frac{\partial u}{\partial y}\), \(\frac{\partial
+                        u}{\partial z}\) when \(u = \log(x^3 + y^3 + z^3 - 8xyz)\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Let \(F(x,y,z) = x^3 + y^3 + z^3 - 8xyz\), so \(u = \log[F(x,y,z)]\).</p>
+                            <p>Using the chain rule: \(\frac{\partial u}{\partial x} = \frac{1}{F(x,y,z)} \cdot
+                                \frac{\partial F}{\partial x}\)</p>
+                        </div>
+                        <div class="step">
+                            <p><strong>With respect to \(x\):</strong></p>
+                            <p>\[\frac{\partial F}{\partial x} = 3x^2 - 8yz\]</p>
+                            <p>\[\frac{\partial u}{\partial x} = \frac{3x^2 - 8yz}{x^3 + y^3 + z^3 - 8xyz}\]</p>
+                        </div>
+                        <div class="step">
+                            <p><strong>With respect to \(y\):</strong></p>
+                            <p>\[\frac{\partial F}{\partial y} = 3y^2 - 8xz\]</p>
+                            <p>\[\frac{\partial u}{\partial y} = \frac{3y^2 - 8xz}{x^3 + y^3 + z^3 - 8xyz}\]</p>
+                        </div>
+                        <div class="step">
+                            <p><strong>With respect to \(z\):</strong></p>
+                            <p>\[\frac{\partial F}{\partial z} = 3z^2 - 8xy\]</p>
+                            <p>\[\frac{\partial u}{\partial z} = \frac{3z^2 - 8xy}{x^3 + y^3 + z^3 - 8xyz}\]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 7 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 7</div>
+                    <div class="problem-statement">
+                        Find \(\frac{\partial u}{\partial x}\), \(\frac{\partial u}{\partial y}\), \(\frac{\partial
+                        u}{\partial z}\) when \(u = \log(x^4 + y^3 + z^2 - 12xyz)\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Let \(G(x,y,z) = x^4 + y^3 + z^2 - 12xyz\), so \(u = \log[G(x,y,z)]\).</p>
+                        </div>
+                        <div class="step">
+                            <p>Compute partial derivatives of \(G\):</p>
+                            <ul>
+                                <li>\(\frac{\partial G}{\partial x} = 4x^3 - 12yz\)</li>
+                                <li>\(\frac{\partial G}{\partial y} = 3y^2 - 12xz\)</li>
+                                <li>\(\frac{\partial G}{\partial z} = 2z - 12xy\)</li>
+                            </ul>
+                        </div>
+                        <div class="boxed-answer">
+                            <p>\[\frac{\partial u}{\partial x} = \frac{4x^3 - 12yz}{x^4 + y^3 + z^2 - 12xyz}\]</p>
+                            <p>\[\frac{\partial u}{\partial y} = \frac{3y^2 - 12xz}{x^4 + y^3 + z^2 - 12xyz}\]</p>
+                            <p>\[\frac{\partial u}{\partial z} = \frac{2z - 12xy}{x^4 + y^3 + z^2 - 12xyz}\]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 8 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 8</div>
+                    <div class="problem-statement">
+                        Find \(\frac{\partial u}{\partial x}\) and \(\frac{\partial u}{\partial y}\) when \(u = \sin(x^3
+                        + y^3 - xy)\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Let \(H(x,y) = x^3 + y^3 - xy\), so \(u = \sin[H(x,y)]\).</p>
+                            <p>Using chain rule:</p>
+                            <p>\[\frac{\partial u}{\partial x} = \cos[H(x,y)] \cdot \frac{\partial H}{\partial x}\]</p>
+                            <p>\[\frac{\partial u}{\partial y} = \cos[H(x,y)] \cdot \frac{\partial H}{\partial y}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Compute partial derivatives:</p>
+                            <ul>
+                                <li>\(\frac{\partial H}{\partial x} = 3x^2 - y\)</li>
+                                <li>\(\frac{\partial H}{\partial y} = 3y^2 - x\)</li>
+                            </ul>
+                        </div>
+                        <div class="boxed-answer">
+                            <p>\[\frac{\partial u}{\partial x} = \cos(x^3 + y^3 - xy) \cdot (3x^2 - y)\]</p>
+                            <p>\[\frac{\partial u}{\partial y} = \cos(x^3 + y^3 - xy) \cdot (3y^2 - x)\]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 9 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 9</div>
+                    <div class="problem-statement">
+                        If \(u = f\left(\frac{y}{x}\right)\), show that \(x\frac{\partial u}{\partial x} +
+                        y\frac{\partial u}{\partial y} = 0\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Here \(u\) is a function of the ratio \(v = \frac{y}{x}\). So \(u(x,y) = f(v)\) where \(v
+                                = \frac{y}{x}\).</p>
+                            <p>Using chain rule:</p>
+                            <p>\[\frac{\partial u}{\partial x} = f'(v) \cdot \frac{\partial v}{\partial x}\]</p>
+                            <p>\[\frac{\partial u}{\partial y} = f'(v) \cdot \frac{\partial v}{\partial y}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Computing partials of \(v = \frac{y}{x} = yx^{-1}\):</p>
+                            <ul>
+                                <li>\(\frac{\partial v}{\partial x} = y \cdot (-x^{-2}) = -\frac{y}{x^2}\)</li>
+                                <li>\(\frac{\partial v}{\partial y} = \frac{1}{x}\)</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>Therefore:</p>
+                            <p>\[\frac{\partial u}{\partial x} = f'(v) \left(-\frac{y}{x^2}\right)\]</p>
+                            <p>\[\frac{\partial u}{\partial y} = f'(v) \left(\frac{1}{x}\right)\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Now form \(xu_x + yu_y\):</p>
+                            <p>\[x \cdot f'(v)\left(-\frac{y}{x^2}\right) + y \cdot f'(v)\left(\frac{1}{x}\right)\]</p>
+                            <p>\[= -\frac{f'(v)y}{x} + \frac{f'(v)y}{x} = 0\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Hence proved: \(x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = 0\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 10 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 10</div>
+                    <div class="problem-statement">
+                        If \(u = x^2 + y^2\), show that \(x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial
+                        y} = 2u\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Compute partial derivatives:</p>
+                            <ul>
+                                <li>\(\frac{\partial u}{\partial x} = 2x\)</li>
+                                <li>\(\frac{\partial u}{\partial y} = 2y\)</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>Now form \(xu_x + yu_y\):</p>
+                            <p>\[x(2x) + y(2y) = 2x^2 + 2y^2 = 2(x^2 + y^2) = 2u\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Hence proved: \(x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = 2u\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 11 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 11</div>
+                    <div class="problem-statement">
+                        If \(u = x\ln y\), with \(x = t^2\) and \(y = e^t\), find \(\frac{du}{dt}\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Using total derivative formula:</p>
+                            <p>\[\frac{du}{dt} = \frac{\partial u}{\partial x}\frac{dx}{dt} + \frac{\partial u}{\partial
+                                y}\frac{dy}{dt}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Find partial derivatives of \(u = x\ln y\):</p>
+                            <ul>
+                                <li>\(\frac{\partial u}{\partial x} = \ln y\)</li>
+                                <li>\(\frac{\partial u}{\partial y} = \frac{x}{y}\)</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>Find derivatives with respect to \(t\):</p>
+                            <ul>
+                                <li>\(\frac{dx}{dt} = 2t\) (since \(x = t^2\))</li>
+                                <li>\(\frac{dy}{dt} = e^t\) (since \(y = e^t\))</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>Substitute into total derivative:</p>
+                            <p>\[\frac{du}{dt} = (\ln y)(2t) + \left(\frac{x}{y}\right)(e^t)\]</p>
+                            <p>Since \(y = e^t\), we have \(\ln y = t\) and \(\frac{1}{y} = e^{-t}\).</p>
+                            <p>Also \(x = t^2\).</p>
+                            <p>\[\frac{du}{dt} = (t)(2t) + (t^2 \cdot e^{-t})(e^t) = 2t^2 + t^2 = 3t^2\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(\frac{du}{dt} = 3t^2\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 12 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 12</div>
+                    <div class="problem-statement">
+                        If \(u = xy + z\), with \(x = \cos t\), \(y = \sin t\), \(z = t\), find \(\frac{du}{dt}\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Using total derivative formula:</p>
+                            <p>\[\frac{du}{dt} = \frac{\partial u}{\partial x}\frac{dx}{dt} + \frac{\partial u}{\partial
+                                y}\frac{dy}{dt} + \frac{\partial u}{\partial z}\frac{dz}{dt}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Compute partial derivatives of \(u = xy + z\):</p>
+                            <ul>
+                                <li>\(\frac{\partial u}{\partial x} = y\)</li>
+                                <li>\(\frac{\partial u}{\partial y} = x\)</li>
+                                <li>\(\frac{\partial u}{\partial z} = 1\)</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>Find derivatives:</p>
+                            <ul>
+                                <li>\(\frac{dx}{dt} = -\sin t\)</li>
+                                <li>\(\frac{dy}{dt} = \cos t\)</li>
+                                <li>\(\frac{dz}{dt} = 1\)</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>Substitute:</p>
+                            <p>\[\frac{du}{dt} = (y)(-\sin t) + (x)(\cos t) + (1)(1)\]</p>
+                            <p>\[= (\sin t)(-\sin t) + (\cos t)(\cos t) + 1\]</p>
+                            <p>\[= -\sin^2 t + \cos^2 t + 1 = \cos 2t + 1\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(\frac{du}{dt} = \cos 2t + 1\) or equivalently \(2\cos^2 t\)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DEFINITE INTEGRALS SECTION -->
+            <section id="definite-integrals" class="section">
+                <h2 class="section-title">Definite Integrals (Evaluation and Proofs)</h2>
+
+                <!-- Problem 13 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 13</div>
+                    <div class="problem-statement">
+                        Evaluate the definite integral \(\displaystyle \int_0^{\pi/2} \frac{\sin x}{\sin x + \cos
+                        x}\,dx\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Let \(I = \displaystyle \int_0^{\pi/2} \frac{\sin x}{\sin x + \cos x}\,dx\)</p>
+                            <p>We use the property that for integrals over \([0, \pi/2]\), if we substitute \(x' =
+                                \frac{\pi}{2} - x\), we get:</p>
+                            <p>\[I' = \int_0^{\pi/2} \frac{\cos x}{\sin x + \cos x}\,dx\]</p>
+                        </div>
+                        <div class="step">
+                            <p>By symmetry, \(I = I'\). Now add them:</p>
+                            <p>\[I + I' = \int_0^{\pi/2} \frac{\sin x + \cos x}{\sin x + \cos x}\,dx = \int_0^{\pi/2}
+                                1\,dx = \frac{\pi}{2}\]</p>
+                            <p>Since \(I = I'\), we have \(2I = \frac{\pi}{2}\), thus:</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(I = \dfrac{\pi}{4}\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 14 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 14</div>
+                    <div class="problem-statement">
+                        Prove that \(\displaystyle \int_0^{\pi/2} \frac{\sqrt{\sin x}}{\sqrt{\sin x} + \sqrt{\cos
+                        x}}\,dx = \frac{\pi}{4}\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Let \(J = \displaystyle \int_0^{\pi/2} \frac{\sqrt{\sin x}}{\sqrt{\sin x} + \sqrt{\cos
+                                x}}\,dx\)</p>
+                            <p>Define \(J' = \displaystyle \int_0^{\pi/2} \frac{\sqrt{\cos x}}{\sqrt{\sin x} +
+                                \sqrt{\cos x}}\,dx\)</p>
+                        </div>
+                        <div class="step">
+                            <p>Adding:</p>
+                            <p>\[J + J' = \int_0^{\pi/2} \frac{\sqrt{\sin x} + \sqrt{\cos x}}{\sqrt{\sin x} + \sqrt{\cos
+                                x}}\,dx = \int_0^{\pi/2} 1\,dx = \frac{\pi}{2}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>By symmetry (substituting \(x' = \pi/2 - x\)), we get \(J = J'\).</p>
+                            <p>Therefore, \(2J = \frac{\pi}{2}\), so:</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(J = \dfrac{\pi}{4}\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 15 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 15</div>
+                    <div class="problem-statement">
+                        Prove that \(\displaystyle \int_0^{\pi/2} \frac{\sin^2 x}{\sin^2 x + \cos^2 x}\,dx =
+                        \frac{\pi}{4}\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Observe that \(\sin^2 x + \cos^2 x = 1\) for all \(x\).</p>
+                            <p>So the integrand simplifies:</p>
+                            <p>\[\frac{\sin^2 x}{\sin^2 x + \cos^2 x} = \frac{\sin^2 x}{1} = \sin^2 x\]</p>
+                        </div>
+                        <div class="step">
+                            <p>We need to evaluate \(\displaystyle \int_0^{\pi/2} \sin^2 x\,dx\)</p>
+                            <p>Using the identity \(\sin^2 x = \frac{1 - \cos 2x}{2}\):</p>
+                            <p>\[\int_0^{\pi/2} \sin^2 x\,dx = \int_0^{\pi/2} \frac{1 - \cos 2x}{2}\,dx\]</p>
+                            <p>\[= \frac{1}{2}\int_0^{\pi/2} 1\,dx - \frac{1}{2}\int_0^{\pi/2} \cos 2x\,dx\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Compute each integral:</p>
+                            <ul>
+                                <li>\(\displaystyle \int_0^{\pi/2} 1\,dx = \frac{\pi}{2}\)</li>
+                                <li>\(\displaystyle \int_0^{\pi/2} \cos 2x\,dx = \left[\frac{\sin
+                                    2x}{2}\right]_0^{\pi/2} = \frac{\sin \pi - \sin 0}{2} = 0\)</li>
+                            </ul>
+                            <p>Therefore:</p>
+                            <p>\[\int_0^{\pi/2} \sin^2 x\,dx = \frac{1}{2} \cdot \frac{\pi}{2} - \frac{1}{2} \cdot 0 =
+                                \frac{\pi}{4}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Thus proved that the integral equals \(\dfrac{\pi}{4}\)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AREA UNDER CURVES SECTION -->
+            <section id="area-curves" class="section">
+                <h2 class="section-title">Area Under Curves (Areas of Bounded Regions)</h2>
+
+                <!-- Problem 16 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 16</div>
+                    <div class="problem-statement">
+                        Find the area of the region bounded by the parabola \(8x = y^2\) and the line \(x = 4\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>The parabola \(8x = y^2\) can be written as \(x = \frac{y^2}{8}\). It opens to the right
+                                with vertex at origin.</p>
+                            <p>Find intersection with \(x = 4\):</p>
+                            <p>\[\frac{y^2}{8} = 4 \implies y^2 = 32 \implies y = \pm 4\sqrt{2}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>The region is bounded between \(y = -4\sqrt{2}\) and \(y = 4\sqrt{2}\).</p>
+                            <p>For a horizontal strip at height \(y\), the width is:</p>
+                            <p>\[\text{width} = 4 - \frac{y^2}{8}\]</p>
+                            <p>Area:</p>
+                            <p>\[A = \int_{-4\sqrt{2}}^{4\sqrt{2}} \left(4 - \frac{y^2}{8}\right)dy\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Using symmetry:</p>
+                            <p>\[A = 2\int_0^{4\sqrt{2}} \left(4 - \frac{y^2}{8}\right)dy = 2\left[4y -
+                                \frac{y^3}{24}\right]_0^{4\sqrt{2}}\]</p>
+                            <p>At \(y = 4\sqrt{2}\):</p>
+                            <ul>
+                                <li>\(4y = 16\sqrt{2}\)</li>
+                                <li>\(\frac{y^3}{24} = \frac{(4\sqrt{2})^3}{24} = \frac{128\sqrt{2}}{24} =
+                                    \frac{16\sqrt{2}}{3}\)</li>
+                            </ul>
+                            <p>\[A = 2\left(16\sqrt{2} - \frac{16\sqrt{2}}{3}\right) = 2 \cdot \frac{32\sqrt{2}}{3} =
+                                \frac{64\sqrt{2}}{3}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Area = \(\dfrac{64\sqrt{2}}{3}\) square units
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 17 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 17</div>
+                    <div class="problem-statement">
+                        Find the area of the region bounded by the parabola \(4ax = y^2\) and the line \(x = 1\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>The parabola is \(x = \frac{y^2}{4a}\). Find intersection with \(x = 1\):</p>
+                            <p>\[\frac{y^2}{4a} = 1 \implies y^2 = 4a \implies y = \pm 2\sqrt{a}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>The width of horizontal strip at height \(y\) is:</p>
+                            <p>\[\text{width} = 1 - \frac{y^2}{4a}\]</p>
+                            <p>Area:</p>
+                            <p>\[A = \int_{-2\sqrt{a}}^{2\sqrt{a}} \left(1 - \frac{y^2}{4a}\right)dy =
+                                2\int_0^{2\sqrt{a}} \left(1 - \frac{y^2}{4a}\right)dy\]</p>
+                        </div>
+                        <div class="step">
+                            <p>\[A = 2\left[y - \frac{y^3}{12a}\right]_0^{2\sqrt{a}}\]</p>
+                            <p>At \(y = 2\sqrt{a}\):</p>
+                            <ul>
+                                <li>\(y = 2\sqrt{a}\)</li>
+                                <li>\(\frac{y^3}{12a} = \frac{8a^{3/2}}{12a} = \frac{2\sqrt{a}}{3}\)</li>
+                            </ul>
+                            <p>\[A = 2\left(2\sqrt{a} - \frac{2\sqrt{a}}{3}\right) = 2 \cdot \frac{4\sqrt{a}}{3} =
+                                \frac{8\sqrt{a}}{3}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Area = \(\dfrac{8\sqrt{a}}{3}\) square units
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 18 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 18</div>
+                    <div class="problem-statement">
+                        Find the area of the region bounded by the parabola \(x = y^2\) and the line \(x = 2\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Find intersection: \(y^2 = 2 \implies y = \pm\sqrt{2}\)</p>
+                            <p>Width of horizontal strip: \(2 - y^2\)</p>
+                        </div>
+                        <div class="step">
+                            <p>\[A = \int_{-\sqrt{2}}^{\sqrt{2}} (2 - y^2)dy = 2\int_0^{\sqrt{2}} (2 - y^2)dy\]</p>
+                            <p>\[= 2\left[2y - \frac{y^3}{3}\right]_0^{\sqrt{2}}\]</p>
+                            <p>\[= 2\left(2\sqrt{2} - \frac{2\sqrt{2}}{3}\right) = 2 \cdot \frac{4\sqrt{2}}{3} =
+                                \frac{8\sqrt{2}}{3}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Area = \(\dfrac{8\sqrt{2}}{3}\) square units
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MULTIPLE INTEGRALS SECTION -->
+            <section id="multiple-integrals" class="section">
+                <h2 class="section-title">Multiple Integrals (Double and Triple Integrals)</h2>
+
+                <!-- Problem 19 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 19</div>
+                    <div class="problem-statement">
+                        Evaluate \(\displaystyle \iint_{x=0}^{1} \int_{y=-1}^{1} (x + y)\,dy\,dx\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>First integrate with respect to \(y\):</p>
+                            <p>\[\int_{-1}^{1} (x + y)dy = \int_{-1}^{1} x\,dy + \int_{-1}^{1} y\,dy\]</p>
+                            <ul>
+                                <li>\(\int_{-1}^{1} x\,dy = x[y]_{-1}^{1} = x(2) = 2x\)</li>
+                                <li>\(\int_{-1}^{1} y\,dy = \left[\frac{y^2}{2}\right]_{-1}^{1} = 0\)</li>
+                            </ul>
+                            <p>Inner integral = \(2x\)</p>
+                        </div>
+                        <div class="step">
+                            <p>Now integrate with respect to \(x\):</p>
+                            <p>\[\int_0^1 2x\,dx = 2\left[\frac{x^2}{2}\right]_0^1 = 2 \cdot \frac{1}{2} = 1\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Value = \(1\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 20 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 20</div>
+                    <div class="problem-statement">
+                        Evaluate \(\displaystyle \int_{x=1}^{4} \int_{y=0}^{3} \int_{z=1}^{2} (2x^2 + y +
+                        z^3)\,dz\,dy\,dx\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p><strong>Step 1:</strong> Integrate with respect to \(z\):</p>
+                            <p>\[I_1(x,y) = \int_1^2 (2x^2 + y + z^3)dz = 2x^2[z]_1^2 + y[z]_1^2 +
+                                \left[\frac{z^4}{4}\right]_1^2\]</p>
+                            <p>\[= 2x^2(1) + y(1) + \frac{15}{4} = 2x^2 + y + \frac{15}{4}\]</p>
+                        </div>
+                        <div class="step">
+                            <p><strong>Step 2:</strong> Integrate with respect to \(y\):</p>
+                            <p>\[I_2(x) = \int_0^3 \left(2x^2 + y + \frac{15}{4}\right)dy = 2x^2[y]_0^3 +
+                                \left[\frac{y^2}{2}\right]_0^3 + \frac{15}{4}[y]_0^3\]</p>
+                            <p>\[= 6x^2 + \frac{9}{2} + \frac{45}{4} = 6x^2 + \frac{63}{4}\]</p>
+                        </div>
+                        <div class="step">
+                            <p><strong>Step 3:</strong> Integrate with respect to \(x\):</p>
+                            <p>\[I = \int_1^4 \left(6x^2 + \frac{63}{4}\right)dx = 6\left[\frac{x^3}{3}\right]_1^4 +
+                                \frac{63}{4}[x]_1^4\]</p>
+                            <p>\[= 2(64-1) + \frac{63}{4}(3) = 126 + \frac{189}{4} = \frac{693}{4}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Value = \(\dfrac{693}{4} = 173.25\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 21 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 21</div>
+                    <div class="problem-statement">
+                        Evaluate \(\displaystyle \int_{x=1}^{4} \int_{y=0}^{3} \int_{z=1}^{2} (3x^2 - y +
+                        z^3)\,dz\,dy\,dx\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p><strong>Step 1:</strong> Integrate with respect to \(z\):</p>
+                            <p>\[J_1(x,y) = \int_1^2 (3x^2 - y + z^3)dz = 3x^2 - y + \frac{15}{4}\]</p>
+                        </div>
+                        <div class="step">
+                            <p><strong>Step 2:</strong> Integrate with respect to \(y\):</p>
+                            <p>\[J_2(x) = \int_0^3 \left(3x^2 - y + \frac{15}{4}\right)dy = 9x^2 - \frac{9}{2} +
+                                \frac{45}{4} = 9x^2 + \frac{27}{4}\]</p>
+                        </div>
+                        <div class="step">
+                            <p><strong>Step 3:</strong> Integrate with respect to \(x\):</p>
+                            <p>\[J = \int_1^4 \left(9x^2 + \frac{27}{4}\right)dx = 3(64-1) + \frac{27}{4}(3) = 189 +
+                                \frac{81}{4} = \frac{837}{4}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            Value = \(\dfrac{837}{4} = 209.25\)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DIFFERENTIAL EQUATIONS SECTION -->
+            <section id="differential-equations" class="section">
+                <h2 class="section-title">Differential Equations (First-Order ODEs)</h2>
+
+                <!-- Problem 22 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 22</div>
+                    <div class="problem-statement">
+                        Solve the linear differential equation \(x\frac{dy}{dx} - y = 2x^3\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Rewrite in standard form by dividing by \(x\):</p>
+                            <p>\[\frac{dy}{dx} - \frac{y}{x} = 2x^2\]</p>
+                            <p>This is a first-order linear ODE: \(\frac{dy}{dx} + P(x)y = Q(x)\) where \(P(x) =
+                                -\frac{1}{x}\) and \(Q(x) = 2x^2\).</p>
+                        </div>
+                        <div class="step">
+                            <p>Integrating factor:</p>
+                            <p>\[\mu(x) = e^{\int P(x)dx} = e^{\int -\frac{1}{x}dx} = e^{-\ln|x|} = x^{-1}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Multiply the equation by \(\mu(x) = x^{-1}\):</p>
+                            <p>\[x^{-1}\frac{dy}{dx} - \frac{y}{x^2} = 2x\]</p>
+                            <p>The left side is \(\frac{d}{dx}(y \cdot x^{-1})\), so:</p>
+                            <p>\[\frac{d}{dx}\left(\frac{y}{x}\right) = 2x\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Integrate both sides:</p>
+                            <p>\[\frac{y}{x} = \int 2x\,dx = x^2 + C\]</p>
+                            <p>Therefore:</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(y = x^3 + Cx\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 23 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 23</div>
+                    <div class="problem-statement">
+                        Solve the linear differential equation \(2x\frac{dy}{dx} + y = 4x^3\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Divide by \(2x\):</p>
+                            <p>\[\frac{dy}{dx} + \frac{y}{2x} = 2x^2\]</p>
+                            <p>Here \(P(x) = \frac{1}{2x}\) and \(Q(x) = 2x^2\).</p>
+                        </div>
+                        <div class="step">
+                            <p>Integrating factor:</p>
+                            <p>\[\mu(x) = e^{\int \frac{1}{2x}dx} = e^{\frac{1}{2}\ln|x|} = |x|^{1/2} = \sqrt{x}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Multiply by \(\sqrt{x}\):</p>
+                            <p>\[\sqrt{x}\frac{dy}{dx} + \frac{y}{2\sqrt{x}} = 2x^{5/2}\]</p>
+                            <p>This is \(\frac{d}{dx}(\sqrt{x}\,y) = 2x^{5/2}\)</p>
+                        </div>
+                        <div class="step">
+                            <p>Integrate:</p>
+                            <p>\[\sqrt{x}\,y = \int 2x^{5/2}dx = \frac{4}{7}x^{7/2} + C\]</p>
+                            <p>Therefore:</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(y = \dfrac{4}{7}x^3 + \dfrac{C}{\sqrt{x}}\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 24 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 24</div>
+                    <div class="problem-statement">
+                        Solve the differential equation \(\frac{dy}{dx} = -\frac{y^2}{x^2}\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>This is separable. Separate variables:</p>
+                            <p>\[\frac{1}{y^2}dy = -\frac{1}{x^2}dx\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Integrate both sides:</p>
+                            <p>\[\int y^{-2}dy = \int -x^{-2}dx\]</p>
+                            <p>\[-\frac{1}{y} = \frac{1}{x} + C\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Solve for \(y\):</p>
+                            <p>\[\frac{1}{y} = C - \frac{1}{x} = \frac{Cx - 1}{x}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(y = \dfrac{x}{Cx - 1}\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 25 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 25</div>
+                    <div class="problem-statement">
+                        Solve by variable separable method: \((1 + x^2)\frac{dy}{dx} = 7xy\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Separate variables:</p>
+                            <p>\[\frac{1}{y}dy = \frac{7x}{1+x^2}dx\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Integrate both sides:</p>
+                            <p>\[\ln|y| = \int \frac{7x}{1+x^2}dx = \frac{7}{2}\ln|1+x^2| + C\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Exponentiate:</p>
+                            <p>\[|y| = e^{\frac{7}{2}\ln(1+x^2) + C} = A(1+x^2)^{7/2}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(y = C(1 + x^2)^{7/2}\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 26 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 26</div>
+                    <div class="problem-statement">
+                        Solve by variable separable method: \((1 + x^3)\frac{dy}{dx} = 3x^2y\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Separate variables:</p>
+                            <p>\[\frac{1}{y}dy = \frac{3x^2}{1+x^3}dx\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Integrate:</p>
+                            <p>\[\ln|y| = \int \frac{3x^2}{1+x^3}dx = \ln|1+x^3| + C\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Exponentiate:</p>
+                            <p>\[|y| = e^C|1+x^3|\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(y = C(1 + x^3)\)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MATRICES SECTION -->
+            <section id="matrices" class="section">
+                <h2 class="section-title">Matrices (Matrix Multiplication and Systems of Equations)</h2>
+
+                <!-- Problem 27 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 27</div>
+                    <div class="problem-statement">
+                        If \(A = \begin{pmatrix} 1 & 3 \\ 0 & -1 \end{pmatrix}\) and \(B = \begin{pmatrix} 1 & 3 \\ 0 &
+                        -1 \end{pmatrix}\), find the product \(AB\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Matrix multiplication (row by column):</p>
+                            <p>\[AB = \begin{pmatrix} 1 & 3 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} 1 & 3 \\ 0 & -1
+                                \end{pmatrix}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>Calculate each element:</p>
+                            <ul>
+                                <li>Top-left: \(1 \cdot 1 + 3 \cdot 0 = 1\)</li>
+                                <li>Top-right: \(1 \cdot 3 + 3 \cdot (-1) = 0\)</li>
+                                <li>Bottom-left: \(0 \cdot 1 + (-1) \cdot 0 = 0\)</li>
+                                <li>Bottom-right: \(0 \cdot 3 + (-1) \cdot (-1) = 1\)</li>
+                            </ul>
+                        </div>
+                        <div class="boxed-answer">
+                            \(AB = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\) (Identity Matrix)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 28 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 28</div>
+                    <div class="problem-statement">
+                        If \(A = \begin{pmatrix} 1 & 2 \\ 1 & -1 \end{pmatrix}\) and \(B = \begin{pmatrix} 1 & 0 \\ 0 &
+                        1 \end{pmatrix}\), find \(AB\).
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>Since \(B\) is the identity matrix:</p>
+                            <p>\[AB = A \cdot I = A\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(AB = \begin{pmatrix} 1 & 2 \\ 1 & -1 \end{pmatrix}\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 29 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 29</div>
+                    <div class="problem-statement">
+                        Solve the system of equations by matrix inversion method:
+                        \[\begin{cases} x - y + z = 1 \\ 4x + 3y - z = 6 \\ 3x + 5y + 3z = 4 \end{cases}\]
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution (using elimination):</div>
+                        <div class="step">
+                            <p>From equation (1): \(x = 1 + y - z\)</p>
+                            <p>Substitute into equations (2) and (3):</p>
+                            <ul>
+                                <li>From (2): \(4(1 + y - z) + 3y - z = 6\) gives \(7y - 5z = 2\)</li>
+                                <li>From (3): \(3(1 + y - z) + 5y + 3z = 4\) gives \(8y = 1\), so \(y = \frac{1}{8}\)
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>From \(7y - 5z = 2\) and \(y = \frac{1}{8}\):</p>
+                            <p>\[7 \cdot \frac{1}{8} - 5z = 2 \implies -5z = 2 - \frac{7}{8} = \frac{9}{8}\]</p>
+                            <p>\[z = -\frac{9}{40}\]</p>
+                        </div>
+                        <div class="step">
+                            <p>From equation (1):</p>
+                            <p>\[x = 1 + \frac{1}{8} - \left(-\frac{9}{40}\right) = 1 + \frac{1}{8} + \frac{9}{40} =
+                                \frac{27}{20}\]</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(x = \dfrac{27}{20}\), \(y = \dfrac{1}{8}\), \(z = -\dfrac{9}{40}\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 30 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 30</div>
+                    <div class="problem-statement">
+                        Solve the system:
+                        \[\begin{cases} x + y + z = 9 \\ 2x - 3y + 4z = 13 \\ 3x + 4y + 5z = 40 \end{cases}\]
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>From equation (1): \(x = 9 - y - z\)</p>
+                            <p>Substitute into (2) and (3):</p>
+                            <ul>
+                                <li>From (2): \(5y - 2z = 5\)</li>
+                                <li>From (3): \(y + 2z = 13\)</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>From \(y + 2z = 13\): \(y = 13 - 2z\)</p>
+                            <p>Substitute into \(5y - 2z = 5\):</p>
+                            <p>\[5(13 - 2z) - 2z = 5 \implies 65 - 12z = 5 \implies z = 5\]</p>
+                            <p>Then \(y = 13 - 2(5) = 3\)</p>
+                            <p>And \(x = 9 - 3 - 5 = 1\)</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(x = 1\), \(y = 3\), \(z = 5\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 31 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 31</div>
+                    <div class="problem-statement">
+                        Solve the system:
+                        \[\begin{cases} x - y + z = 4 \\ 2x + y - 3z = 0 \\ x + y + z = 2 \end{cases}\]
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>From equation (1): \(x = 4 + y - z\)</p>
+                            <p>Substitute into (2) and (3):</p>
+                            <ul>
+                                <li>From (2): \(3y - 5z = -8\)</li>
+                                <li>From (3): \(2y = -2\), so \(y = -1\)</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>From \(3y - 5z = -8\) with \(y = -1\):</p>
+                            <p>\[3(-1) - 5z = -8 \implies -5z = -5 \implies z = 1\]</p>
+                            <p>Then \(x = 4 + (-1) - 1 = 2\)</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(x = 2\), \(y = -1\), \(z = 1\)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 32 -->
+                <div class="problem">
+                    <div class="problem-number">Problem 32</div>
+                    <div class="problem-statement">
+                        Solve the system:
+                        \[\begin{cases} x + 2y - 3z = -4 \\ 2x + 3y + 2z = 2 \\ 3x - 3y - 4z = 11 \end{cases}\]
+                    </div>
+                    <div class="solution">
+                        <div class="solution-label">Solution:</div>
+                        <div class="step">
+                            <p>From equation (1): \(x = -4 - 2y + 3z\)</p>
+                            <p>Substitute into (2) and (3):</p>
+                            <ul>
+                                <li>From (2): \(y - 8z = -10\)</li>
+                                <li>From (3): \(-9y + 5z = 23\)</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <p>From \(y - 8z = -10\): \(y = -10 + 8z\)</p>
+                            <p>Substitute into \(-9y + 5z = 23\):</p>
+                            <p>\[-9(-10 + 8z) + 5z = 23 \implies 90 - 67z = 23 \implies z = 1\]</p>
+                            <p>Then \(y = -10 + 8(1) = -2\)</p>
+                            <p>And \(x = -4 - 2(-2) + 3(1) = 3\)</p>
+                        </div>
+                        <div class="boxed-answer">
+                            \(x = 3\), \(y = -2\), \(z = 1\)
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>📚 Mathematics-I Tutorial Solutions | BCA Semester-I, 2025–26</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Complete solutions with detailed step-by-step derivations</p>
+        </footer>
+    </div>
+
+    <div class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        ↑
+    </div>
+
+    <script>
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function () {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Ensure MathJax content is responsive after rendering
+        if (typeof MathJax !== 'undefined') {
+            MathJax.startup.promise.then(() => {
+                // Apply responsive styles to all MathJax elements
+                document.querySelectorAll('mjx-container, .MathJax').forEach(el => {
+                    el.style.maxWidth = '100%';
+                    el.style.overflowX = 'auto';
+                    el.style.overflowY = 'hidden';
+                });
+
+                // Re-apply styles after any re-render
+                MathJax.startup.document.updateDocument = function() {
+                    const result = MathJax.startup.defaultUpdateDocument();
+                    document.querySelectorAll('mjx-container, .MathJax').forEach(el => {
+                        el.style.maxWidth = '100%';
+                        el.style.overflowX = 'auto';
+                        el.style.overflowY = 'hidden';
+                    });
+                    return result;
+                };
+            });
+        }
+
+        // Add visual hint for horizontally scrollable content
+        function addScrollHints() {
+            const scrollableElements = document.querySelectorAll('.problem-statement, .solution, .step');
+            scrollableElements.forEach(el => {
+                if (el.scrollWidth > el.clientWidth) {
+                    el.style.position = 'relative';
+                    el.setAttribute('data-scrollable', 'true');
+                }
+            });
+        }
+
+        // Run on load and resize
+        window.addEventListener('load', addScrollHints);
+        window.addEventListener('resize', addScrollHints);
+
+        // Run after MathJax renders
+        if (typeof MathJax !== 'undefined') {
+            MathJax.startup.promise.then(() => {
+                setTimeout(addScrollHints, 500);
+            });
+        }
+    </script>
+</body>
+
+</html>
